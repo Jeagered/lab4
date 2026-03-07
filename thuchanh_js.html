@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thực hành JS - Công cụ & MTPTPM</title>
+  <style>
+    table, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 6px;
+    }
+    img {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- CÂU 1 -->
+<h3>1. Thay đổi màu sắc và kích thước chữ</h3>
+<p id="text">Đây là đoạn văn bản</p>
+<button onclick="changeText()">Đổi màu & size</button>
+
+<hr>
+
+<!-- CÂU 2 -->
+<h3>2. Lấy First Name & Last Name</h3>
+
+<p><strong>Tên cho sẵn:</strong> Nguyễn Chí Bình</p>
+
+First name:
+<input type="text" id="fname" placeholder="Nhập First Name"><br><br>
+
+Last name:
+<input type="text" id="lname" placeholder="Nhập Last Name"><br><br>
+
+<button onclick="showName()">Hiển thị họ và tên</button>
+
+<p id="result"></p>
+
+<hr>
+
+<!-- CÂU 3 -->
+<h3>3. Thay đổi màu background</h3>
+<button onclick="changeBg()">Đổi màu nền</button>
+
+<hr>
+
+<!-- CÂU 4 -->
+<h3>4. Lấy thông tin link</h3>
+<a id="mylink" href="https://google.com" hreflang="en" rel="nofollow" target="_blank">
+  Google
+</a><br><br>
+<button onclick="getLinkInfo()">Lấy thông tin link</button>
+
+<hr>
+
+<!-- CÂU 5, 6, 7 -->
+<h3>5, 6, 7. Làm việc với bảng</h3>
+<table id="myTable">
+  <tr>
+    <td>Cell 1</td>
+    <td>Cell 2</td>
+  </tr>
+</table><br>
+
+<button onclick="addRow()">Thêm dòng</button>
+<button onclick="fillTable()">Điền "Row in table"</button>
+<button onclick="createTable(3,4)">Tạo bảng 3x4</button>
+
+<hr>
+
+<!-- CÂU 8 -->
+<h3>8. Xóa một dòng trong bảng</h3>
+<button onclick="deleteRow()">Xóa dòng đầu tiên</button>
+
+<hr>
+
+<!-- CÂU 9 -->
+<h3>9. Hiển thị ảnh ngẫu nhiên</h3>
+<button onclick="showImage()">Hiển thị ảnh</button><br>
+<img id="img">
+
+<hr>
+
+<!-- CÂU 10 -->
+<h3>10. Hiển thị kích thước cửa sổ</h3>
+<p id="size"></p>
+
+<hr>
+
+<!-- CÂU 11 -->
+<h3>11. Lấy dữ liệu từ API</h3>
+<button onclick="loadAPI()">Load API</button>
+<div id="ajax"></div>
+
+<script>
+/* CÂU 1 */
+function changeText() {
+  let p = document.getElementById("text");
+  p.style.color = "red";
+  p.style.fontSize = "30px";
+}
+
+/* CÂU 2 */
+function showName() {
+  debugger; // debug bằng DevTools
+
+  let firstName = document.getElementById("fname").value;
+  let lastName = document.getElementById("lname").value;
+
+  if (firstName === "" || lastName === "") {
+    alert("Vui lòng nhập đầy đủ họ và tên");
+    return;
+  }
+
+  document.getElementById("result").innerText =
+    "Họ và tên bạn nhập: " + firstName + " " + lastName;
+}
+
+/* CÂU 3 */
+function changeBg() {
+  document.body.style.backgroundColor =
+    "#" + Math.floor(Math.random() * 16777215).toString(16);
+}
+
+/* CÂU 4 */
+function getLinkInfo() {
+  let a = document.getElementById("mylink");
+  alert(
+    "href: " + a.href +
+    "\nhreflang: " + a.hreflang +
+    "\nrel: " + a.rel +
+    "\ntarget: " + a.target
+  );
+}
+
+/* CÂU 5 */
+function addRow() {
+  let table = document.getElementById("myTable");
+  let row = table.insertRow();
+  row.insertCell(0).innerHTML = "New Cell 1";
+  row.insertCell(1).innerHTML = "New Cell 2";
+}
+
+/* CÂU 6 */
+function fillTable() {
+  let cells = document.querySelectorAll("#myTable td");
+  cells.forEach(cell => cell.innerHTML = "Row in table");
+}
+
+/* CÂU 7 */
+function createTable(rows, cols) {
+  let table = document.getElementById("myTable");
+  table.innerHTML = "";
+
+  for (let i = 0; i < rows; i++) {
+    let r = table.insertRow();
+    for (let j = 0; j < cols; j++) {
+      r.insertCell().innerHTML = `R${i+1}C${j+1}`;
+    }
+  }
+}
+
+/* CÂU 8 */
+function deleteRow() {
+  let table = document.getElementById("myTable");
+  if (table.rows.length > 0) {
+    table.deleteRow(0);
+  }
+}
+
+/* CÂU 9 */
+function showImage() {
+  let images = [
+    {src:"http://farm4.staticflickr.com/3691/11268502654_f28f05966c_m.jpg", w:240, h:160},
+    {src:"http://farm1.staticflickr.com/33/45336904_1aef569b30_n.jpg", w:320, h:195},
+    {src:"http://farm6.staticflickr.com/5211/5384592886_80a512e2c9.jpg", w:500, h:343}
+  ];
+
+  let i = Math.floor(Math.random() * images.length);
+  let img = document.getElementById("img");
+  img.src = images[i].src;
+  img.width = images[i].w;
+  img.height = images[i].h;
+}
+
+/* CÂU 10 */
+function updateSize() {
+  document.getElementById("size").innerText =
+    "Width: " + window.innerWidth + " - Height: " + window.innerHeight;
+}
+window.onresize = updateSize;
+updateSize();
+
+/* CÂU 11 */
+function loadAPI() {
+  fetch("http://hipsterjesus.com/api/?type=hipster-centric&paras=3")
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById("ajax").innerText = data.text;
+    })
+    .catch(error => console.error(error));
+}
+</script>
+
+</body>
+</html>
